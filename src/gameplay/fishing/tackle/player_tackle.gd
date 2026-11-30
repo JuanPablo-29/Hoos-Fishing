@@ -67,3 +67,21 @@ func get_spawn_rate_multiplier() -> float:
 # Return the player's rare fish spawn weight bonus
 func get_rare_fish_multiplier() -> float:
 	return LURE_MULTIPLIER if has_lure else 1.0
+
+
+
+# SAVE $ LOAD FUNCTIONS
+# Return tackle ownership data for the save system.
+func get_save_data() -> Dictionary:
+	return {
+		"has_bait": has_bait,
+		"has_chum": has_chum,
+		"has_lure": has_lure
+	}
+
+# Restore purchased tackle upgrades from a saved game.
+# Default to false if an upgrade is missing from the save.
+func load_save_data(data: Dictionary) -> void:
+	has_bait = data.get("has_bait", false)
+	has_chum = data.get("has_chum", false)
+	has_lure = data.get("has_lure", false)

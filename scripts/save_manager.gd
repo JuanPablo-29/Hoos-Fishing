@@ -51,6 +51,7 @@ func save_game(player: Player, selected_slot: int, hour: float) -> bool:
 		"version": VERSION,
 		"money": player.wallet.balance,
 		"owned_rods": rods,
+		"tackle": player.tackle.get_save_data(),
 		"equipped_rod": player.equipped_rod.resource_path if player.equipped_rod else "",
 		"slots": slots,
 		"has_backpack": player.inventory.has_backpack,
@@ -169,6 +170,10 @@ func prepare_load() -> bool:
 
 	if not _number(data.get("hour"), 0, 24, false):
 		return _fail("Invalid time of day.")
+	
+	# Validate tackle data, allowing older saves without tackle.
+	if not data.get("tackle", {}) is Dictionary:
+		return _fail("Invalid tackle data.")
 
 	# Validate player position
 	var pos: Variant = data.get("position")
@@ -308,6 +313,9 @@ func restore_player(player: Player, data: Dictionary) -> void:
 	# Restore wallet
 	player.wallet.balance = int(data["money"])
 	player.wallet.owned_rods.assign(data["owned_rods"])
+	
+	# Restore previously purchased tackle upgrades.
+	player.tackle.load_save_data(data.get("tackle", {}))
 
 	# Restore inventory
 	player.inventory.has_backpack = data["has_backpack"]
