@@ -59,6 +59,7 @@ layout_mode = 1
 anchors_preset = -1
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1903320888]
+layer = 10
 
 [node name="PauseMenu" parent="PauseLayer" unique_id=2013542813 instance=ExtResource("6_7fyak")]
 
