@@ -41,6 +41,7 @@ func _process(delta: float) -> void:
 func _on_button_pressed() -> void:
 	if not is_instance_valid(shop_ui):
 		player.is_shopping = true
+		AudioManager.play_meow()   # <-- the only added line
 		shop_ui = SceneLoader.spawn(shop_ui_path, "Hud")
 
 		shop_ui.get_node("ColorRect/Tabs/Shop/Buy").pressed.connect(_on_buy_pressed)
