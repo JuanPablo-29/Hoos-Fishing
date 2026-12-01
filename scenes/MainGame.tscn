@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cv42xyisv2ej" path="res://scenes/WalletUI.tscn" id="4_7fyak"]
 [ext_resource type="Script" uid="uid://crxciasr8c5jn" path="res://scripts/day_and_night_cycle.gd" id="4_fpdtd"]
 [ext_resource type="PackedScene" uid="uid://cfshawjjgh461" path="res://scenes/PauseMenu.tscn" id="6_7fyak"]
+[ext_resource type="AudioStream" uid="uid://deb2qc5je03ed" path="res://assets/Audio/background_music_clean.ogg" id="9_7f7ne"]
 
 [node name="MainGame" type="Node" unique_id=1072230429 node_paths=PackedStringArray("player")]
 script = ExtResource("1_7f7ne")
@@ -78,3 +79,10 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1132362919]
+stream = ExtResource("9_7f7ne")
+volume_db = -16.16
+pitch_scale = 1.38
+autoplay = true
+parameters/looping = true
