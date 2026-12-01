@@ -14,6 +14,15 @@ var fish_spawned: Array[SwimmingFish] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# Check whether we are loading a saved game
+	var saved := SaveManager.take_pending()
+	if not saved.is_empty():
+		SaveManager.restore_player(player, saved)
+		
+		# Restore the time of day
+		$World/DayNightCycle.time_of_day = float(saved["hour"])
+		$World/DayNightCycle._apply()
+	
 	# Show player inventory in hotbar
 	$HudLayer/HudRoot/Hotbar.bind_player(player)
 	
@@ -21,6 +30,17 @@ func _ready() -> void:
 	var backpack_ui = BACKPACK_UI.new()
 	$HudLayer/HudRoot.add_child(backpack_ui)
 	backpack_ui.bind_player(player)
+	
+	# Restore the selected hotbar slot
+	var hotbar = $HudLayer/HudRoot/Hotbar
+	hotbar.select_slot(int(saved.get("selected_slot", 0)))
+	
+	# Selecting a slot may change the equipped rod
+	if not saved.is_empty():
+		player.equipped_rod = saved["equipped_rod"]
+		
+	# Give the pause menu access to game data
+	$PauseLayer/PauseMenu.bind_game(player, hotbar, $World/DayNightCycle, saved.is_empty())
 	
 	# Registers containers
 	SceneLoader.register("Level", %World/LevelRoot)
@@ -40,3 +60,7 @@ func _ready() -> void:
 	buoy_middle.set_bounds()
 	fish_manager.buoy = buoy_middle
 	shop.buoy = buoy_middle
+	
+	# Restore unlocked fishing areas
+	for level in range(1, player.boat_level + 1):
+		buoy_middle.remove_buoy(level)

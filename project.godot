@@ -21,6 +21,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 SceneLoader="*res://scripts/scene_loader.gd"
+SaveManager="*uid://bxhgq1d1ormcd"
 AudioManager="*uid://b30k7ma17682f"
 
 [display]
