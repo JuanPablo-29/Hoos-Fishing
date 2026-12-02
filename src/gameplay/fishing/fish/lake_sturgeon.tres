@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Fish" format=3 uid="uid://d1f5aikcakl5"]
+
+[ext_resource type="Script" uid="uid://cdfjcdaflaq26" path="res://src/gameplay/fishing/fish/fish.gd" id="1_v08jg"]
+
+[resource]
+script = ExtResource("1_v08jg")
+fish_name = "Lake Sturgeon"
+rarity = 2
+sell_value = 200
+catch_difficulty = 2.7
+spawn_weight = 5.0
+min_zone = 2
+metadata/_custom_type_script = "uid://cdfjcdaflaq26"

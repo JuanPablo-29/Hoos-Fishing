@@ -228,13 +228,11 @@ func _item_name(item: Resource) -> String:
 
 
 func _fish_icon(item: Fish) -> Texture2D:
-	match item.resource_path.get_file():
-		"bluegill.tres":
-			return BLUEGILL_ICON
-		"bass.tres":
-			return BASS_ICON
-		"golden_trout.tres":
-			return TROUT_ICON
+	var fish_key: String = item.resource_path.get_file().get_basename()
+	var icon_path: String = "res://assets/Fish/" + fish_key + ".png"
+
+	if ResourceLoader.exists(icon_path):
+		return load(icon_path) as Texture2D
 
 	return null
 

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dxtbcbvp8r4v7"]
+
+[ext_resource type="PackedScene" uid="uid://b8wxagjc001sc" path="res://src/gameplay/fishing/fish/swimming_fish.tscn" id="1_5cjsd"]
+[ext_resource type="Resource" uid="uid://cwnjdyl5hso3i" path="res://src/gameplay/fishing/fish/golden_trout.tres" id="2_ya6ka"]
+[ext_resource type="Texture2D" uid="uid://b8egcuxinfchk" path="res://assets/Fish/muskellunge.png" id="3_5cjsd"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5kdr7"]
+radius = 24.0
+height = 126.0
+
+[node name="SwimmingFish" unique_id=574987392 instance=ExtResource("1_5cjsd")]
+fish_data = ExtResource("2_ya6ka")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1124561492]
+position = Vector2(-62.000004, -29.999996)
+texture = ExtResource("3_5cjsd")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=56849909]
+position = Vector2(6, -5)
+shape = SubResource("CapsuleShape2D_5kdr7")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d126nr7hb1ysu"]
+
+[ext_resource type="PackedScene" uid="uid://b8wxagjc001sc" path="res://src/gameplay/fishing/fish/swimming_fish.tscn" id="1_r6c0a"]
+[ext_resource type="Texture2D" uid="uid://cycogdgqseyft" path="res://assets/Fish/northern_pike.png" id="2_r6c0a"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fpdtd"]
+radius = 24.0
+height = 126.0
+
+[node name="SwimmingFish" unique_id=574987392 instance=ExtResource("1_r6c0a")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1124561492]
+position = Vector2(-65, -27.999996)
+texture = ExtResource("2_r6c0a")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=56849909]
+position = Vector2(5, -4)
+shape = SubResource("CapsuleShape2D_fpdtd")
