@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Fish" format=3 uid="uid://ci0io2lc80d7w"]
+
+[ext_resource type="Script" uid="uid://cdfjcdaflaq26" path="res://src/gameplay/fishing/fish/fish.gd" id="1_df0j1"]
+
+[resource]
+script = ExtResource("1_df0j1")
+fish_name = "Golden Koi"
+rarity = 2
+sell_value = 300
+catch_difficulty = 3.0
+spawn_weight = 2.0
+min_zone = 3
+metadata/_custom_type_script = "uid://cdfjcdaflaq26"

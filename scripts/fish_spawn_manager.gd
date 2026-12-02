@@ -12,14 +12,61 @@ var buoy: Node2D
 
 # Sets name for fish scene paths
 var fishes: Dictionary = {
-	"bass": {"scene": "res://src/gameplay/fishing/fish/bass_swimming.tscn",
-		"data": preload("res://src/gameplay/fishing/fish/bass.tres")},
-	"blue_gill": {"scene": "res://src/gameplay/fishing/fish/blue_gill_swimming.tscn",
-		"data": preload("res://src/gameplay/fishing/fish/bluegill.tres"),},
-	"trout": { "scene": "res://src/gameplay/fishing/fish/golden_trout_swimming_fish.tscn",
-		"data": preload("res://src/gameplay/fishing/fish/golden_trout.tres")},
-	"flappy": { "scene": "res://scenes/fish/FlappyFish/flappy_fish_swimming.tscn",
-		"data": preload("res://scenes/fish/FlappyFish/flappy_fish.tres")},
+	# Existing fish
+	"bass": {
+		"scene": "res://src/gameplay/fishing/fish/bass_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/bass.tres")
+	},
+	"blue_gill": {
+		"scene": "res://src/gameplay/fishing/fish/blue_gill_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/bluegill.tres")
+	},
+	"trout": {
+		"scene": "res://src/gameplay/fishing/fish/golden_trout_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/golden_trout.tres")
+	},
+	"flappy": {
+		"scene": "res://scenes/fish/FlappyFish/flappy_fish_swimming.tscn",
+		"data": preload("res://scenes/fish/FlappyFish/flappy_fish.tres")
+	},
+
+	# One-star fish
+	"crappie": {
+		"scene": "res://src/gameplay/fishing/fish/crappie_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/crappie.tres")
+	},
+	"yellow_perch": {
+		"scene": "res://src/gameplay/fishing/fish/yellow_perch_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/yellow_perch.tres")
+	},
+
+	# Two-star fish
+	"channel_catfish": {
+		"scene": "res://src/gameplay/fishing/fish/channel_catfish_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/channel_catfish.tres")
+	},
+	"rainbow_trout": {
+		"scene": "res://src/gameplay/fishing/fish/rainbow_trout_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/rainbow_trout.tres")
+	},
+	"northern_pike": {
+		"scene": "res://src/gameplay/fishing/fish/northern_pike_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/northern_pike.tres")
+	},
+
+	# Three-star fish
+	"muskellunge": {
+		"scene": "res://src/gameplay/fishing/fish/muskellunge_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/muskellunge.tres")
+	},
+	"lake_sturgeon": {
+		"scene": "res://src/gameplay/fishing/fish/lake_sturgeon_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/lake_sturgeon.tres")
+	},
+	"golden_koi": {
+		"scene": "res://src/gameplay/fishing/fish/golden_koi_swimming.tscn",
+		"data": preload("res://src/gameplay/fishing/fish/golden_koi.tres")
+	},
 }
 var fish_keys = fishes.keys()
 # Array where fish are added to
@@ -57,12 +104,16 @@ func spawn_initial_fish() -> void:
  
 func spawn_fish(fish_type: String, x = 0, y = 0) -> SwimmingFish:
 	var fish = SceneLoader.spawn(fishes[fish_type]["scene"], "Entity") as SwimmingFish
+
+	# Assign the correct fish resource
+	fish.fish_data = fishes[fish_type]["data"]
+
 	fish.position = Vector2(x, y)
 	fish.left_boundary = x - 150
 	fish.right_boundary = x + 150
 	fish.player = player
 	fish.clicked.connect(_on_fish_clicked)
-	# Appends newest fish to array, access with fish_spawned.back()
+
 	fish_spawned.append(fish)
 	return fish
  

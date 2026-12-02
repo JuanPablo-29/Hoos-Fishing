@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Fish" format=3 uid="uid://8j1bxoil6doe"]
+
+[ext_resource type="Script" uid="uid://cdfjcdaflaq26" path="res://src/gameplay/fishing/fish/fish.gd" id="1_s0opu"]
+
+[resource]
+script = ExtResource("1_s0opu")
+fish_name = "Channel Catfish"
+rarity = 1
+sell_value = 45
+catch_difficulty = 1.6
+spawn_weight = 20.0
+min_zone = 2
+metadata/_custom_type_script = "uid://cdfjcdaflaq26"

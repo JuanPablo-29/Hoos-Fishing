@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Fish" format=3 uid="uid://b2jyes0tefwij"]
+
+[ext_resource type="Script" uid="uid://cdfjcdaflaq26" path="res://src/gameplay/fishing/fish/fish.gd" id="1_kdxgh"]
+
+[resource]
+script = ExtResource("1_kdxgh")
+fish_name = "Crappie"
+sell_value = 15
+catch_difficulty = 1.2
+spawn_weight = 30.0
+metadata/_custom_type_script = "uid://cdfjcdaflaq26"

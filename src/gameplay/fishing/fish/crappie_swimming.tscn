@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://diurwd8fabs6m"]
+
+[ext_resource type="PackedScene" uid="uid://b8wxagjc001sc" path="res://src/gameplay/fishing/fish/swimming_fish.tscn" id="1_2bgim"]
+[ext_resource type="Resource" uid="uid://sll11wxs7n57" path="res://src/gameplay/fishing/fish/bluegill.tres" id="2_as5e0"]
+[ext_resource type="Texture2D" uid="uid://chqoakdjwd8e7" path="res://assets/Fish/crappie.png" id="3_2bgim"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fpdtd"]
+radius = 24.0
+height = 126.0
+
+[node name="SwimmingFish" unique_id=1600670759 instance=ExtResource("1_2bgim")]
+fish_data = ExtResource("2_as5e0")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1124561492]
+texture = ExtResource("3_2bgim")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=56849909]
+position = Vector2(-1.9999995, 1.0000005)
+scale = Vector2(0.8666644, 0.51999867)
+shape = SubResource("CapsuleShape2D_fpdtd")

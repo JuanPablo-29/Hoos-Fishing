@@ -4,7 +4,7 @@ extends Node
 var fishes: Dictionary = {
 	"bass": "res://src/gameplay/fishing/fish/bass_swimming.tscn",
 	"blue_gill": "res://src/gameplay/fishing/fish/blue_gill_swimming.tscn",
-	"trout": "res://src/gameplay/fishing/fish/golden_trout_swimming_fish.tscn"
+	"trout": "res://src/gameplay/fishing/fish/golden_trout_swimming.tscn"
 }
 
 const BACKPACK_UI = preload("res://scripts/backpack_ui.gd")

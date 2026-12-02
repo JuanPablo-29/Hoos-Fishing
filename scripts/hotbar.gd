@@ -14,10 +14,25 @@ const TROUT_ICON = preload("res://assets/Fish/golden_trout.png")
 const FLAPPY_ICON = preload("res://assets/Fish/flappy_fish.png")
 
 var icons: Dictionary = {
+	# Existing fish
 	"bluegill": preload("res://assets/Fish/bluegill.png"),
 	"bass": preload("res://assets/Fish/bass.png"),
 	"golden_trout": preload("res://assets/Fish/golden_trout.png"),
-	"flappy_fish": preload("res://assets/Fish/flappy_fish.png")
+	"flappy_fish": preload("res://assets/Fish/flappy_fish.png"),
+
+	# One-star fish
+	"crappie": preload("res://assets/Fish/crappie.png"),
+	"yellow_perch": preload("res://assets/Fish/yellow_perch.png"),
+
+	# Two-star fish
+	"channel_catfish": preload("res://assets/Fish/channel_catfish.png"),
+	"rainbow_trout": preload("res://assets/Fish/rainbow_trout.png"),
+	"northern_pike": preload("res://assets/Fish/northern_pike.png"),
+
+	# Three-star fish
+	"muskellunge": preload("res://assets/Fish/muskellunge.png"),
+	"lake_sturgeon": preload("res://assets/Fish/lake_sturgeon.png"),
+	"golden_koi": preload("res://assets/Fish/golden_koi.png")
 }
 
 
@@ -96,7 +111,8 @@ func update_hotbar() -> void:
 
 		elif item is Fish:
 			# Choose the picture for the fish.
-			icon.texture = icons[item.resource_path.get_file().replace(".tres", "")]
+			var fish_key: String = item.resource_path.get_file().get_basename()
+			icon.texture = icons.get(fish_key, null)
 
 			# Show a number only when there is more than one.
 			var quantity: int = int(entry["quantity"])

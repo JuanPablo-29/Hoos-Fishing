@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Fish" format=3 uid="uid://jt3ynpn7xgt4"]
+
+[ext_resource type="Script" uid="uid://cdfjcdaflaq26" path="res://src/gameplay/fishing/fish/fish.gd" id="1_yftcl"]
+
+[resource]
+script = ExtResource("1_yftcl")
+fish_name = "Northern Pike"
+rarity = 1
+sell_value = 75
+catch_difficulty = 2.0
+spawn_weight = 12.0
+min_zone = 2
+metadata/_custom_type_script = "uid://cdfjcdaflaq26"

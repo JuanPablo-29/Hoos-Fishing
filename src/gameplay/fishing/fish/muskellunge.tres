@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Fish" format=3 uid="uid://da1ubi57f34qg"]
+
+[ext_resource type="Script" uid="uid://cdfjcdaflaq26" path="res://src/gameplay/fishing/fish/fish.gd" id="1_2ga45"]
+
+[resource]
+script = ExtResource("1_2ga45")
+fish_name = "Muskellunge"
+rarity = 2
+sell_value = 150
+catch_difficulty = 2.4
+spawn_weight = 8.0
+min_zone = 2
+metadata/_custom_type_script = "uid://cdfjcdaflaq26"

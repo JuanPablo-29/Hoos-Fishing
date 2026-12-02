@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Fish" format=3 uid="uid://cn4tw3trvfa1f"]
+
+[ext_resource type="Script" uid="uid://cdfjcdaflaq26" path="res://src/gameplay/fishing/fish/fish.gd" id="1_5wt42"]
+
+[resource]
+script = ExtResource("1_5wt42")
+fish_name = "Rainbow Trout"
+rarity = 1
+sell_value = 60
+catch_difficulty = 1.8
+spawn_weight = 15.0
+min_zone = 2
+metadata/_custom_type_script = "uid://cdfjcdaflaq26"
