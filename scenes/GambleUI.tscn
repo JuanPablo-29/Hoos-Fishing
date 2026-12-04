@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b1nuxxv38x2lt"]
+
+[ext_resource type="Script" uid="uid://crh5u5tblbg7f" path="res://scripts/gamble_ui.gd" id="1_xw58c"]
+[ext_resource type="Texture2D" uid="uid://bardt1e4qc50u" path="res://assets/Gamble/chest_closed.png" id="2_mgklp"]
+[ext_resource type="Texture2D" uid="uid://clvp6un0hcmkl" path="res://assets/Gamble/chest_open.png" id="3_sr7ur"]
+[ext_resource type="Texture2D" uid="uid://oigwm5ttb346" path="res://assets/Gamble/chest_empty.png" id="4_v88tr"]
+
+[node name="GambleUi" type="Window" unique_id=1117485548]
+oversampling_override = 1.0
+title = "Treasure Chest Gamble"
+size = Vector2i(280, 180)
+visible = false
+transient = true
+exclusive = true
+unresizable = true
+borderless = true
+script = ExtResource("1_xw58c")
+closed_chest_texture = ExtResource("2_mgklp")
+open_chest_texture = ExtResource("3_sr7ur")
+empty_chest_texture = ExtResource("4_v88tr")
