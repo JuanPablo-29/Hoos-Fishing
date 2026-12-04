@@ -232,15 +232,15 @@ func _refresh_task_page() -> void:
 
 	page.get_node("Progress").text = status
 
-	# The same button accepts an offer and later claims its reward
+	# The button allows accepting, quitting, or claiming a task
 	var action: Button = page.get_node("Action")
-	action.disabled = board.state == TaskBoard.State.ACTIVE
+	action.disabled = false
 
 	match board.state:
 		TaskBoard.State.OFFERED:
 			action.text = "Accept task"
 		TaskBoard.State.ACTIVE:
-			action.text = "In progress"
+			action.text = "Quit task"
 		TaskBoard.State.READY:
 			action.text = "Claim reward"
 
@@ -255,6 +255,8 @@ func _on_task_action() -> void:
 
 	if board.state == TaskBoard.State.OFFERED:
 		board.accept()
+	elif board.state == TaskBoard.State.ACTIVE:
+		board.quit_task()
 	elif board.state == TaskBoard.State.READY:
 		board.claim(player.wallet)
 
@@ -284,6 +286,8 @@ func _on_boat_upgrade_pressed() -> void:
 		return
 	player.boat_level += 1
 	buoy.remove_buoy(player.boat_level)   # opens the next pair
+	# Unlock tasks for the newly accessible fishing region
+	player.task_board.set_boat_level(player.boat_level)	
 	result.text = "Boat upgraded!"
 	_refresh_boat_page()
 	
