@@ -12,6 +12,7 @@ var upgrade_result: Label
 var backpack_buy_button: Button
 var buoy
 const BOAT_PRICES := [200, 500]
+const GAMBLE_SCENE = preload("res://scenes/GambleUI.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame
 func _process(delta: float) -> void:
@@ -25,6 +26,10 @@ func _process(delta: float) -> void:
 
 	# Disable the shop button when the player is too far away or fishing
 	button.disabled = !close_enough or player.is_fishing
+	
+	# Update gambling availability based on the selected slot
+	if is_instance_valid(shop_ui):
+		_refresh_gamble_button()
 
 	# Refresh the countdown while the Tasks tab is visible
 	if is_instance_valid(shop_ui) and shop_ui.get_node("ColorRect/Tabs/Tasks").visible:
@@ -46,6 +51,8 @@ func _on_button_pressed() -> void:
 
 		shop_ui.get_node("ColorRect/Tabs/Shop/Buy").pressed.connect(_on_buy_pressed)
 		shop_ui.get_node("ColorRect/Tabs/Shop/Sell").pressed.connect(_on_sell_pressed)
+		shop_ui.get_node("ColorRect/Tabs/Shop/Gamble").pressed.connect(_on_gamble_pressed)
+		_refresh_gamble_button()
 		shop_ui.get_node("Close").pressed.connect(_on_close_pressed)
 
 		sell_result = shop_ui.get_node("ColorRect/Tabs/Shop/Result")
@@ -342,3 +349,46 @@ func _refresh_tackle_page() -> void:
 	bait.text = "Bait - Owned" if player.tackle.has_bait else "Bait - $100 (+15% catch speed)"
 	chum.text = "Chum - Owned" if player.tackle.has_chum else "Chum - $200 (+25% spawn rate)"
 	lure.text = "Lure - Owned" if player.tackle.has_lure else "Lure - $350 (+50% rare weight)"
+
+
+# Check whether the selected inventory slot contains a fish
+func _can_gamble() -> bool:
+	if player.current_item == null:
+		return false
+
+	var index: int = player.current_item.slot
+
+	if index < 0 or index >= player.inventory.slots.size():
+		return false
+
+	var entry: Dictionary = player.inventory.slots[index]
+
+	if entry.is_empty():
+		return false
+
+	return entry.get("item") is Fish and int(entry.get("quantity", 0)) > 0
+
+
+# Enable or disable the Gamble button
+func _refresh_gamble_button() -> void:
+	if not is_instance_valid(shop_ui):
+		return
+
+	var gamble_button: Button = shop_ui.get_node("ColorRect/Tabs/Shop/Gamble")
+
+	gamble_button.disabled = not _can_gamble()
+
+
+# Open the gambling popup
+func _on_gamble_pressed() -> void:
+	if not _can_gamble():
+		return
+
+	if shop_ui.has_node("GambleUI"):
+		return
+
+	var popup := GAMBLE_SCENE.instantiate() as GambleUI
+	popup.name = "GambleUI"
+
+	shop_ui.add_child(popup)
+	popup.setup(player)
