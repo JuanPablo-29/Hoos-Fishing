@@ -157,12 +157,14 @@ func _on_timer_timeout() -> void:
 
 func get_zone() -> int:
 	var b_dict = buoy.buoys
-	var zone = 0
 	var player_x = player.position.x
+
 	for b in b_dict:
-		if player_x > b_dict[b]['left'].position.x and player_x < b_dict[b]['right'].position.x:
+		if player_x > b_dict[b]["left"].position.x and player_x < b_dict[b]["right"].position.x:
 			return b
-	return b_dict.size()
+
+	# Outside the final pair of buoys is the last region
+	return b_dict.size() + 1
  
 # --- Fishing minigame ---
  

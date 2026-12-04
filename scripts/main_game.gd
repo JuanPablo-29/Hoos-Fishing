@@ -23,6 +23,9 @@ func _ready() -> void:
 		$World/DayNightCycle.time_of_day = float(saved["hour"])
 		$World/DayNightCycle._apply()
 	
+	# Sync task availability with the player's restored boat level
+	player.task_board.set_boat_level(player.boat_level)
+	
 	# Show player inventory in hotbar
 	$HudLayer/HudRoot/Hotbar.bind_player(player)
 	
